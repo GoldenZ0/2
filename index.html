@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corazón de Código Estilizado</title>
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Contenedor centralizado */
+        #ui { position: relative; }
+
+        .love_word {
+            position: absolute;
+            color: #ea80b0;
+            font-size: 14px;
+            text-shadow: 0 0 10px #ea80b0, 0 0 20px #fff;
+            white-space: nowrap;
+            animation: fadeInOut 3s ease-in-out infinite;
+            transform: translate(var(--x), var(--y)) rotate(-30deg);
+            user-select: none;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% { 
+                opacity: 0.3; 
+                transform: translate(var(--x), var(--y)) scale(0.8) rotate(-30deg); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: translate(var(--x), var(--y)) scale(1.1) rotate(-25deg); 
+            }
+        }
+
+        /* Pequeño mensaje flotante */
+        .tap-info {
+            position: absolute;
+            bottom: 30px;
+            color: rgba(234, 128, 176, 0.5);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="ui"></div>
+    <div class="tap-info">Presiona para generar más amor</div>
+
+    <script>
+        const ui = document.getElementById('ui');
+        const count = 120; 
+
+        function createHeart() {
+            ui.innerHTML = '';
+            for (let i = 0; i < count; i++) {
+                const span = document.createElement('span');
+                span.className = 'love_word';
+                span.innerText = 'I love you';
+                
+                const t = (i / count) * Math.PI * 2;
+                
+                // Ecuación del corazón
+                const x = 16 * Math.pow(Math.sin(t), 3) * 15;
+                const y = -(13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * 15;
+
+                span.style.setProperty('--x', `${x}px`);
+                span.style.setProperty('--y', `${y}px`);
+                span.style.animationDelay = `${i * 0.02}s`;
+                
+                ui.appendChild(span);
+            }
+        }
+
+        // Crear al cargar
+        createHeart();
+
+        // Re-generar al hacer click (interactividad para WhatsApp Web/Móvil)
+        document.body.addEventListener('click', () => {
+            createHeart();
+        });
+    </script>
+</body>
+</html>
